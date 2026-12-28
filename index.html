@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GBAhacks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #e0e3e3;
+      --bg-white: #ffffff;
+      --bg-alt: #eaeded;
+      --bg-purple: #bbaeff;
+      --bg-red: #ffb7ae;
+      --bg-dark: #445566;
+      --text-dark: #333333;
+      --text-muted: #757575;
+      --text-blue: #2196f3;
+      --text-link: #0044cc;
+      --text-steel: #225588;
+      --text-red: #ff0000;
+      --text-date: #335577;
+      --pad: 10px;
+      --gap: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      font-size: 15.75px;
+      font-weight: 600;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: var(--text-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page {
+      max-width: 1425px;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+    }
+    .masthead {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      padding: var(--pad);
+      text-align: center;
+    }
+    .masthead h1 {
+      font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .masthead p {
+      font-size: 12.22px;
+      font-weight: 400;
+      margin-top: 3px;
+    }
+    .nav {
+      background-color: var(--bg-white);
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      border-bottom: 1px solid var(--bg-alt);
+    }
+    .nav a {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-blue);
+      padding: 5px 10px;
+      background-color: var(--bg-alt);
+    }
+    .layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      padding: var(--gap);
+    }
+    @media (min-width: 1120px) {
+      .layout { flex-direction: row; align-items: flex-start; }
+      .main-column { width: 710px; flex: none; }
+      .side-column { width: 414px; flex: none; }
+    }
+    .main-column, .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      min-width: 0;
+    }
+    .card {
+      background-color: var(--bg-white);
+      padding: var(--pad);
+      margin: 15px 0;
+    }
+    .nav {
+      margin: -10px 0 15px;
+    }
+    .post-date {
+      font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+      font-size: 10.7185px;
+      font-weight: 700;
+      color: var(--text-date);
+      margin-bottom: 3px;
+    }
+    .post-title {
+      font-family: "Trebuchet MS", Verdana, Arial, sans-serif;
+      font-size: 17.0235px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .post-byline {
+      font-size: 12.61px;
+      font-weight: 400;
+      color: #000000;
+      margin-bottom: 10px;
+    }
+    .post-byline {
+      font-size: 12.61px;
+      font-weight: 400;
+      color: #000000;
+      margin-bottom: 10px;
+    }
+    .post-heading {
+      font-size: 22.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .post-heading a { font-size: 18px; }
+    .post-body p {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .post-body p:first-child {
+      font-size: 12.61px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }    .intro h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 3px;
+    }
+    .other-lists a {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-blue);
+      padding: 1px 0;
+    }
+    .changelog { font-size: 18px; font-weight: 400; }
+    .index-key {
+      background-color: var(--bg-purple);
+      padding: 10px;
+      color: var(--text-dark);
+      margin: 10px 0;
+    }
+    .index-key .new { background-color: var(--bg-red); color: var(--text-red); padding: 2px 4px; }
+    .index-key .series { background-color: var(--bg-purple); color: var(--text-dark); padding: 2px 4px; }
+    .index-key .popular { color: var(--text-link); font-weight: 700; }
+    .group h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0;
+      padding-bottom: 3px;
+    }
+    .rom-list { list-style: none; }
+    .rom-list li { margin-bottom: 0; }
+    .rom-list li a {
+      display: block;
+      font-size: 15.75px;
+      font-weight: 400;
+      color: var(--text-blue);
+      padding: 11.25px 10px;
+      margin-left: -10px;
+      width: 424px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      background-color: var(--bg-white);
+    }
+    .rom-list li a.gd { background-color: var(--bg-purple); }
+    .rom-list li a.series { background-color: var(--bg-red); color: var(--text-red); }
+    .rom-list li a.notable { color: var(--text-red); }
+    .rom-list li a.popular {
+      font-size: 14.5015px;
+      font-weight: 600;
+      color: var(--text-link);
+      background-color: var(--bg-white);
+      padding-left: 15px;
+    }
+    .side-box h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .side-box p {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .side-box .side-links a {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-steel);
+      padding: 6.305px 10px;
+      margin-left: -10px;
+      background-color: var(--bg-alt);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>GBAhacks</h1>
+      <p>Pre-patched and tested Pokemon ROM hacks for Game Boy Advance</p>
+    </header>
+
+    <nav class="nav" aria-label="Main navigation">
+        <a href="#">Pokemon Rom Hacks List</a>
+        <a href="#">Complete Pokemon ROM Hacks</a>
+        <a href="#">Improvement Pokemon ROM Hacks</a>
+        <a href="#">Fakemon ROM Hacks</a>
+        <a href="#">Pokemon PC Fan Games</a>
+        <a href="#">Top Pokemon ROM Hacks</a>
+        <a href="#">GB/GBC Pokemon ROM Hacks</a>
+        <a href="#">Changelog</a>
+    </nav>
+
+    <div class="layout">
+      <main class="main-column">
+        <article class="card intro">
+          <h2 class="post-date">MONDAY, APRIL 25, 2022</h2>
+          <h3 class="post-title">Pokemon Rom Hacks List</h3>
+          <p class="post-byline"></p>
+          <h2 class="post-heading"><a href="#">Pokemon Rom Hacks List</a></h2>
+          <p>A list of pre-patched and tested Pokemon Rom Hacks, available to play on a Game Boy Advance emulator. If you are new to roms, learn how to play them here. If you find a game you've played not in the list, please suggest a hack in the comments section. This might help somebody else out.</p>
+          <h4>Other Lists</h4>
+          <div class="other-lists">
+            <a href="#">Complete Pokemon ROM Hacks</a>
+            <a href="#">Improvement Pokemon ROM Hacks</a>
+            <a href="#">Fakemon ROM Hacks</a>
+            <a href="#">Pokemon PC Fan Games</a>
+            <a href="#">Top Pokemon ROM Hacks</a>
+            <a href="#">GB/GBC Pokemon ROM Hacks</a>
+          </div>
+          <p><a href="#" class="changelog">Changelog</a> (see what's new)</p>
+          <p class="index-key">Index: GD = Google Drive <span class="new">Red Background</span> = New <span class="series">Purple Background</span> = Series <span class="popular">Shining Text</span> = Popular</p>
+          <p>If the GD links don't work, try long press/right click -&gt; Download/Save Link</p>
+          <p>Important: Many Google Drive (GD) links are broken due to permissions issues and it will take a while to correct all of them. Feel free to request particular ROMs in the comments section and I'll fix those links on priority.</p>
+        </article>
+
+        <div class="card">
+      <section class="group" id="group-featured">
+        <h3>Featured</h3>
+        <ul class="rom-list">
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/09/pokeland-0-ep-1.html">PokeLand 0 - Episode 1: Rise of Darkness</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/12/pokemon-dreams.html">Pokemon Dreams</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/02/rowe.html">Pokemon R.O.W.E</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/08/stranded.html">Pokemon Stranded</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/08/pokemon-2050.html">Pokemon 2050</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/12/pokemon-dreams.html">Pokemon Dreams</a></li>
+        </ul>
+      </section>
+      <section class="group" id="group-p">
+        <h3>P</h3>
+        <ul class="rom-list">
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8ZTdYa2dSX3ppaHc/view" class="gd">Pokemon A Grand Day Out (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/MASoGL" class="gd">Pokemon A New Dawn (Alpha 0.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/iAUoCg" class="gd">Pokemon Abandoned Ruby (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/tjtoXS" class="gd">Pokemon Adamantite (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/advanced-adventure.html">Pokemon Advanced Adventure</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/03/advanced-version.html">Pokemon Advanced Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/adventure-blue-chapter.html">Pokemon Adventure Blue Chapter</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/adventure-green-chapter.html">Pokemon Adventure Green Chapter</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/adventure-gold-chapter.html">Pokemon Adventure Gold Chapter</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2014/04/pokemon-adventure-red-red-story.html">Pokemon Adventure Red Chapter</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/adventure-to-empire-isle.html">Pokemon Adventure to Empire Isle</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/adventure-yellow-chapter.html">Pokemon Adventure Yellow Chapter</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/31RTpgT" class="gd">Pokemon Allworld (Alpha 0.0.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Gcn92D" class="gd">Pokemon Alpha (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/altair-sirius.html">Pokemon Altair</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3qbZNep" class="gd">Pokemon Altair Minus (25th February, 2021) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/08/altered.html">Pokemon Altered</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/12/emerald-2.html">Pokemon Altered Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/04/alternate-evolutions.html">Pokemon Alternate Evolutions!</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/9lN3Df" class="gd">Pokemon Alternate Nusantara (INDO) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/04/aluminum.html">Pokemon Aluminum</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2DsMWkq" class="series gd">Pokemon Amarillo Solar (Beta) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/amaryllis.html">Pokemon Amaryllis</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2lY8891" class="series gd">Pokemon Amazing Cortana (Act 2.5) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3klngGt" class="series gd">Pokemon Ambar (Beta 1) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/9TvG7L" class="gd">Pokemon Amnesia (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/psHgz9" class="series gd">Pokemon Ancient (Beta 5) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/02/ancient-ruby-sapphire.html">Pokemon Ancient Ruby &amp; Sapphire</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/12/another-emerald.html">Pokemon Another Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ALXb3M" class="gd">Pokemon Apollo (Beta 0.3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/10/aquamarine.html">Pokemon Aquamarine</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/zsk2rm" class="gd">Pokemon Aqua (Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/n6gmji" class="gd">Pokemon Aqua Blue (Demo) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2Frsy4i" class="gd">Pokemon Aquila (v1.03x) (JP) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3ix7Caj" class="gd">Pokemon Aquila 2 (v0.11) (JP) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/UL8IVb" class="gd">Pokemon Arceus Legend (Alpha 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8ejM1NVdNb2NBTnc/view" class="series gd">Pokemon Arcoiris (Final) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/MkXTp0" class="gd">Pokemon Armageddon (Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HI1pJt" class="gd">Pokemon Artificial Red (v1.1) {Resource} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2015/01/pokemon-ashgray.html" class="popular">Pokemon AshGray</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/pokemon-ash-series.html">Pokemon Ash Hoenn</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/pokemon-ash-series.html">Pokemon Ash Johto</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/pokemon-ash-series.html">Pokemon Ash Kanto</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/pokemon-ash-series.html">Pokemon Ash Kanto: Mewtwo Strikes Back</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/pokemon-ash-series.html">Pokemon Ash Orange League</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HF8Z3P" class="gd">Pokemon Ash&#x27;s Chapter (Alpha) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qNszY3" class="gd">Pokemon Ash&#x27;s Quest (Final Fixed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/NLHrrU" class="gd">Pokemon Ash Journey Part 1 (v2000) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/X1bQ2q" class="gd">Pokemon Ash Journey Part 2 (v2000) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/BQA5Qz" class="gd">Pokemon Aspera (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/04/aurora.html">Pokemon Aurora</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/10/pokemon-awesome-version-xd.html">Pokemon Awesome XD</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/nIeuu0" class="gd">Pokemon Azotic Fire (Beta 1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/azure-horizons.html">Pokemon Azure Horizons</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/12/battleshi.html">Pokemon Battleship</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/battle-fire.html">Pokemon Battle Fire</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/10/pokemon-battle-labrynth.html">Pokemon Battle Labyrinth</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/u12wJL" class="gd">Pokemon Battle Ultimate (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/sS7m2D" class="gd">Pokemon Better Emerald (v1.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2BHxLCN" class="gd">Pokemon Beyond (Beta 1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/04/bidoof-version.html">Pokemon Bidoof Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/12/black-white-advanced-gba.html">Pokemon Black &amp; White Advanced</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/6it2uq" class="series gd">Pokemon Black Dark (Beta 4) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/it2qvK" class="gd">Pokemon Black Diamond (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/rpJ7rr" class="gd">Pokemon Black Orb (Alpha 2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/xVsdLv" class="gd">Pokemon Black: Special Castle Edition 1 (Goomba) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/01/black-white-3-genesis.html">Pokemon Black and White 3: Genesis</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/1n3pZE" class="gd">Pokemon Blackened Night (Alpha 3.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ntZ56h" class="gd">Pokemon Blasting Off/Team Rocket Version (v3.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/05/blast-burn.html">Pokemon Blast Burn</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/blazed-glazed.html">Pokemon Blazed Glazed</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/06/blazing-emerald.html">Pokemon Blazing Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2TXNJ1R" class="gd">Pokemon Blazing Red (Beta 0.1.7) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3d3lKZa" class="gd">Pokemon Blood Burst Yellow Chart 1 (Completed) (CH) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/m2rukS" class="gd">Pokemon Blue Deluxe (DX) (Hard) (GB) (Beta 1.09 H4) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/37pP7Pq" class="gd">Pokemon Blue Emu Edition (v1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3bPpiL4" class="gd">Pokemon Blue Full Color (v1.2 Gen2 Graphics Patch) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2DcLpvD" class="gd">Pokemon Blue Full Color Open World (commit c5e2812) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/blue-kaizo.html">Pokemon Blue Kaizo</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/OplG8M" class="series gd">Pokemon Blue Legend (Beta 1) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1Zrcsfsu84C4erIgX_qDU2_asBLOaTE37/view" class="series gd">Pokemon Blue Sea (Beta 1.0) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/red-star-blue-star.html">Pokemon Blue Star</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2NGvs5n" class="gd">Pokemon Blue Stars (Final) (Pt-Br) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ZmX1EG" class="gd">Pokemon Blue Stars 2 (Final) (Pt-Br) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/pcez4k" class="gd">Pokemon Blue Upgrade (v2.0) (GB) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Hkk8SH" class="gd">Pokemon Bright Gold (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/05/bronze.html">Pokemon Bronze</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/05/bronze-2.html">Pokemon Bronze 2</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/brown.html">Pokemon Brown</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/K3AQvW" class="gd">Pokemon Brutal Version (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/3tfh1h" class="gd">Pokemon Bug Version (Final) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/8wUoki" class="gd">Pokemon Burning Red (v1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/NsK9id" class="gd">Pokemon Burning Ruby (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8dkJSY1U5VU9nOTA/view" class="gd">Pokemon Camp Baker (v1.3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/emkJrt" class="gd">Pokemon Card GB2: Here Comes Team GR! (English Fan Translation) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/WTHIFb" class="gd">Pokemon Catastrophe (Beta v0.6) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1gLxue5cqvdH-BSGo2JmfFg2dbcPSG3_H/view" class="series gd">Pokemon Cathode (v0.3.2) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/cawps.html">Pokemon CAWPS</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/7uyhql" class="gd">Pokemon Celebi&#x27;s Return (v1.02) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Cx8vdH" class="gd">Pokemon Celestial (Beta 2) {by Vihar and Spider Man} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1PwmFWx4vuiq1V4U6Dwkeq_y-_r9Me06Y/view" class="gd">Pokemon Celestial Version (Debug Release) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2FUX449" class="gd">Pokemon Celestium (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/07/cerice.html">Pokemon Cerice</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/m64qZw" class="gd">Pokemon Champions (Beta 8) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/PvRNiX" class="gd">Pokemon Charcoal (r8.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/03/chari-zard.html">Pokemon Chari &amp; Zard</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/hljg2E" class="gd">Pokemon Chaos Black (v3.1 Fixed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/09/chaos-emerald.html">Pokemon Chaos Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/christmas.html">Pokemon Christmas</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/09/chroma.html">Pokemon Chroma</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/yre606" class="gd">Pokemon Chrome (v0.6) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/chronicles-of-soala.html">Pokemon Chronicles of Soala {Project Spheal}</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2Ekdx3m" class="gd">Pokemon Ciano&#x27;s Quest (Beta 1) (ITA) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ELrjco" class="gd">Pokemon Cintrine (Final v1.05) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/YNsI7n" class="gd">Pokemon Citrite (Alpha 1.3.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/23Xd1o" class="series gd">Pokemon Classic 151 (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/URi5BW" class="gd">Pokemon Classified (Alpha) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/clays-calamity.html">Pokemon Clay&#x27;s Calamity Clay&#x27;s Calamity I, Clay&#x27;s Calamity II, Clay&#x27;s Calamity III</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qc6qFa" class="gd">Pokemon Clear Ocean (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3dsCWn6" class="gd">Pokemon Climax (Beta 1.2) (IT) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/04/pokemon-cloud-white.html">Pokemon Cloud White</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/05/cloud-white-2.html">Pokemon Cloud White 2</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/05/cloud-white-3.html">Pokemon Cloud White 3</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/02/clover.html">Pokemon Clover</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/TgfBsU" class="gd">Pokemon Cobalt (Beta 1.4) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/hn475W" class="gd">Pokemon Cokemon (v1.3) (GB) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/2LaC4q" class="gd">Pokemon Cokemon Gold (v0.3) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8NFgySmpQRjdtMzA/view" class="gd">Pokemon Conversion Emerald (Beta v175) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/12/coral.html">Pokemon Coral Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2ZgRYHC" class="gd">Pokemon Corona (Hard - 26 June, 2020) (IT) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/04/cosmicemerald-version.html">Pokemon CosmicEmerald Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/47zotG" class="gd">Pokemon Creepy Black (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/jTCVRF" class="gd">Pokemon Crimson (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/gWVyyg" class="gd">Pokemon Crono (Beta 2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/h2NKE7" class="gd">Pokemon Crush (Beta v1.7 English) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/5vCgl8" class="series gd">Pokemon Crush (Beta v2 Final) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2014/04/pokemon-crystal-dust.html">Pokemon CrystalDust</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/05/crystallos.html">Pokemon Crystallos</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2I3KSzr" class="gd">Pokemon Crystal 2.0 (16th August 2020 release) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/01/crystal-advance.html">Pokemon Crystal Advance</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/10/crystal-advance-redux.html">Pokemon Crystal Advance Redux</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/crystal-calm-version.html">Pokemon Crystal Calm Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/03/crystal-clear.html">Pokemon Crystal Clear</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/crystal-kaizo.html">Pokemon Crystal Kaizo</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.mediafire.com/file/hyotqppjghds2mo/crystal-leaf-v1.4.zip/file" class="notable">Pokemon Crystal Leaf (v1.4) (MF)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/02/crystal-maeson.html">Pokemon Crystal Maeson</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/08/pokemon-crystal-prodigy.html">Pokemon Crystal Prodigy</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/skwa4e" class="gd">Pokemon Crystal Shards (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/skwa4e" class="series gd">Pokemon Crystal Shards (Beta 1.2) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/01/crystal-ultimate.html">Pokemon Ultimate</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/h9AYhX" class="gd">Pokemon Crystal Version Emu Edition (v1.3b) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/11/pokemon-custom-crystal.html">Pokemon Custom Crystal</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/cyan.html">Pokemon Cyan</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ULAZUl" class="gd">Pokemon Daia (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Tvh95X" class="gd">Pokemon Dardusk (Alpha 0.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Mi3ANw" class="gd">Pokemon Dark {by Aryan} (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/OewIHC" class="series gd">Pokemon DarkBlue (Beta 1) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/06/darkfire.html">Pokemon DarkFire</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/C0IK05" class="gd">Pokemon DarkJasper (Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/6gWhC5" class="gd">Pokemon Darkness Falls (v0.11) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/jiJ37v" class="gd">Pokemon Dark Begin (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8VUFyWllNVkNBcXM/view" class="gd">Pokemon Dark Cry (Beta 5) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/03/pokemon-dark-cry-giratina.html">Pokemon Dark Cry: The Legend of Giratina</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/UvNikX" class="gd">Pokemon Dark Crystal (Beta 1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/01/dark-energy.html">Pokemon Dark Energy</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/32dDuZK" class="gd">Pokemon Dark Future (Crystal) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/dark-graystone.html">Pokemon Dark Graystone</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/0alU4n" class="gd">Pokemon Dark Knight (Alpha v1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/virtual.html">Pokemon Dark Realm</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/dark-rising-series.html">Pokemon DarkRising 1, Kaizo, 2, Order Destroyed &amp; Origins: Worlds Collide</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/xScFdW" class="gd">Pokemon Dark Rising 1 Mega Version (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/dark-violet.html">Pokemon Dark Violet</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/04/delta-emerald.html">Pokemon Delta Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8ZThqN2x6N2FkVmc/view" class="gd">Pokemon Delta Fusion (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/12/delta-green.html">Pokemon Delta Green (Zenos Returns)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/04/demon-island.html">Pokemon Demon Island</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/02/deneb-procyon.html">Pokemon Deneb</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/8id2nF" class="gd">Pokemon Derpizard (v1.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/6xXmxN" class="gd">Pokemon Derp Emerald (v5.4) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/06/desert.html">Pokemon Desert Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/02/diabound.html">Pokemon Diabound</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/R4wKWD" class="gd">Pokemon Diamond (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/eHtDwZ" class="gd">Pokemon Digimon FireRed (v1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/jluXyd" class="gd">Pokemon Digimon: Operation Digipedia (Alpha) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qbMCRc" class="gd">Pokemon Digimon Virus Version (v5) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/YtE1pp" class="gd">Pokemon Dimension Legends (Demo + fixed grammar) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2PdtdHK" class="gd">Pokemon Dimensiones Alteradas (3rd July 2020) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/chL7CL" class="gd">Pokemon Discovery (Beta 1 v0.2.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2kY2UKe" class="gd">Pokemon Distortion Black (Demo) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/12/dps-ultimate.html">Pokemon DPS Ultimate</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/eddMC7" class="gd">Pokemon DR (v1.02) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/27ExFA" class="gd">Pokemon Drab Conspiracy (Beta 1.4 English Translation) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3hJvzeJ" class="gd">Pokemon Dream Light (Beta 4) (CH) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/tLUFIO" class="gd">Pokemon Dream Seasons (Beta 1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/09/dreary.html">Pokemon Dreary</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/dbz-team-training.html">Pokemon Dragon Ball Z: Team Training</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/iqjvjC" class="gd">Pokemon Dragonstone (Alpha 1.63) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/MwClKf" class="gd">Pokemon Dragonstone 2 (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/07/dumbdumb-island.html">Pokemon Dumbdumb Island</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/D8LcB4" class="gd">Pokemon Dying Sun (Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2wx4Mzj" class="gd">Pokemon Ebony Phantom (v5.0) (CH) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/UFipXq" class="gd">Pokemon Eccentric Emerald (v1.41) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2kCyjl7" class="gd">Pokemon Echo Emerald (Early Alpha) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/download-patched-pokemon-eclipse-rom.html">Pokemon Eclipse</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/FgAtGA" class="gd">Pokemon Electric Yellow (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/n5S7Aw" class="gd">Pokemon Electro Ball (Alpha 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/7Nb0e0" class="gd">Pokemon Elegant Emerald (v1.3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/JenM6N" class="gd">Pokemon Elemental Rift (Alpha 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/2VOpmr" class="gd">Pokemon Elite Quest (Alpha 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/wqoCvq" class="gd">Pokemon Emeraldouble (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/NrCSSW" class="gd">Pokemon Emerald 802 (v3.0) (CH) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/09/emerald-advanced.html">Pokemon Emerald Advanced</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/05/emerald-balanced.html">Pokemon Emerald Balanced Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/05/emerald-battle-tower-challenge.html">Pokemon Emerald Battle Tower Challenge Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/11/emerald-double-version.html">Pokemon Emerald: Double Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/AXT28H" class="gd">Pokemon Emerald Dreams (Alpha 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/03/emerald-enhanced.html">Pokemon Emerald Enhanced</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HnM49L" class="gd">Pokemon Emerald Epsilon (v2.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/emerald-essence.html">Pokemon Emerald Essence</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/10/emerald-final.html">Pokemon Emerald Final</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/04/emerald-genesis.html">Pokemon Emerald Genesis</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Y8sxpR" class="gd">Pokemon Emerald Green (v1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/yvwbfT" class="gd">Pokemon Emerald: Hard Edition (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/emerald-national-hoenn-dex-edition.html">Pokemon Emerald: Hoenn Dex Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/06/emerald-kaizo.html">Pokemon Emerald Kaizo</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/rJOA9p" class="gd">Pokemon Emerald Legendary Version (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/KOBpyZ" class="gd">Pokemon Emerald Lucario (CH) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/emerald-multiplayer.html">Pokemon Emerald Multiplayer</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2LNt3YC" class="gd">Pokemon Emerald Mystery Magikarp Edition (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/emerald-national-hoenn-dex-edition.html">Pokemon Emerald: National Dex Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/05/emerald-no-levels.html">Pokemon Emerald: No Levels Mod</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/dAjech" class="gd">Pokemon Emerald Omega (October 24, 2014) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3gfXgwo" class="gd">Pokemon Emerald Open Version (v1.0.0 + Evolution changes) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/04/emerald-party-randomizer-plus.html">Pokemon Emerald Party Randomizer Plus</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1KSYqTyzJTjHTc9T-fmgwoV-4HthUBA4k/view" class="gd">Pokemon Emerald: Pit of 100 Trials (v1.3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/SuhQuD" class="gd">Pokemon Emerald Renewal (10th June 2017 update) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2Yt3ik0" class="gd">Pokemon Emerald RTO6 (v1.3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/07/emerald-squared.html">Pokemon Emerald Squared</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/05/emerald-trashlocke.html">Pokemon Emerald Trashlocke Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/07/emerald-wally-version.html">Pokemon Emerald Wally Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/07/emerald-eight.html">Pokemon Emerald&#x27;s Eight</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/PtBFuZ" class="gd">Pokemon Emeraude Plus (v3.0) (FR) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/32DcLZa" class="gd">Pokemon Emoras (v0.65) (KOR) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/JIxTKI" class="gd">Pokemon Eruption (Beta 2.1.6) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qapBQn" class="gd">Pokemon Estação HD 2 (Andih) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/D652Wo" class="gd">Pokemon Estação HD 2 (Furipe) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/12/eternal-snow.html">Pokemon Eternal Snow</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Q4f9EL" class="gd">Pokemon Evil Drill (JP) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ChM6Rp" class="gd">Pokemon Evo Yellow (v3.2) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/FSF7p7" class="gd">Pokemon Evo Yellow Eevee Edition (v3.2) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/expert-emerald.html">Pokemon Expert Emerald</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ahcx9l" class="gd">Pokemon Extra (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/extreme-red.html">Pokemon Extreme Red</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/10/factory-adventure.html">Pokemon Factory Adventure</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2vU9BP7" class="gd">Pokemon Fantasia (Beta 1 English Patch) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/09/fakemon-firered.html">Pokemon Fakemon FireRed</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1hfIPnpyBzx45VRxdtg88CrKQMiLoifun/view" class="gd">Pokemon Faria (v1.2.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/06/fat-kid.html">Pokemon Fat Kid</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HMmmoY" class="series gd">Pokemon Final Red (Alpha 2.3) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/B8beWQ" class="series gd">Pokemon Final Red (Beta 1.7) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/07/fireburn.html">Pokemon FireBurn</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/10/firegold.html">Pokemon FireGold</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/06/frlg-plus.html">Pokemon FireRed &amp; LeafGreen +</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/03/firered-20xx.html">Pokemon FireRed 20XX</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/firered-251.html">Pokemon FireRed 251</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/xAAtnG" class="gd">Pokemon FireRed 800 {Resource} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HmZsq9" class="gd">Pokemon FireRed 807 Randomized (v1.0) {by J-Steven} {Base} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/firered-2.html">Pokemon FireRed 2</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/cTJeVg" class="gd">Pokemon FireRed A Reboot (Build 8) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/2YF755" class="gd">Pokemon FireRed Advanced (v1.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/06/fr-battle-ed.html">Pokemon FireRed Battle Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/KFwwyS" class="gd">Pokemon FireRed Extreme Randomizer {by SKR} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/TwnJ5f" class="gd">Pokemon FireRed Kalos (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/05/firered-minus.html">Pokemon FireRed Minus</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/04/firered-plus.html">Pokemon FireRed +Plus</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/x8ZpZx" class="gd">Pokemon FireRed Reborn (Pre-Alpha 1.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/firered-redux.html">Pokemon FireRed Redux</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/firered-reimagined.html">Pokemon FireRed Reimagined</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/3019gZ4" class="gd">Pokemon FireRed Remastered: Oak Edition (May 2nd, 2019) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2EXMI1W" class="gd">Pokemon FireRed Remixed (v02 + Physical/Special split) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/firered-rocket-edition.html">Pokemon FireRed: Rocket Edition</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/QmqrUS" class="gd">Pokemon FireRed Shiny Flame (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/D4OK7J" class="gd">Pokemon FireRed Super-Extra-Nostalgia Edition (Deluxe) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/nusxFx" class="series gd">Pokemon FireRed Ultimate Edition (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/07/firered-vr-missions.html">Pokemon FireRed VR Missions</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/37ryjaV" class="gd">Pokemon FireRed Wonder Trade Challenger (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/NdCkfS" class="gd">Pokemon FireRed: Wrath of Dark Mewtwo (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/mxoYeK" class="gd">Pokemon Fire Blast (v2.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/A2ZCCY" class="gd">Pokemon Fire Redouble (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/10/fire-red-898-randomizer.html">Pokemon Fire Red 898 Randomizer</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8bk1hV1dXM1YxWGM/view" class="gd">Pokemon Fire Red Backwards Edition/ Der Erif (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2KALyNZ" class="gd">Pokemon Fire Red Evolution (v0.95) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/VhTVYY" class="gd">Pokemon Fire Red: Generations (Beta 1.5a) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1RW_4uYvr23GIchffEfYzwyjQQSJzwj0l/view" class="gd">Pokemon Fire Red Legends (v1.12) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1wivjXGv_q9XkBaOziYbwRdO0N57y7gT3/view" class="gd">Pokemon Fire Red Legends (v1.12 Yellow/Alternative Version) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ely3jk" class="gd">Pokemon Fire Red Mega Edition (v1.01) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/30fKFSa" class="gd">Pokemon Fire Red Missingno (v1.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/nUwwhv" class="gd">Pokemon Fire Red Omega (Final Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/04/fire-red-omega-dx.html">Pokemon Fire Red Omega (DX)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/YlYyY7" class="gd">Pokemon Fire Red Origins (08-19-16) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2022/01/fire-red-514.html">Pokemon Fire Red v514</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.mediafire.com/file/et16jq7qw4om6z1/fr-rival-variation-v1.3-leaf.zip/file" class="notable">Pokemon Fire Red Rival Variation (v1.3 Leaf Rival) (MF)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.mediafire.com/file/o8gpj5ew3vx5ui8/fr-rival-variation-v1.3-red.zip/file" class="notable">Pokemon Fire Red Rival Variation (v1.3 Red Rival) (MF)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/HJd6LM" class="series gd">Pokemon Fire Rojo (Completed) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/9XssaH" class="gd">Pokemon Fire Sun (Final) {Old} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3ff7MBD" class="gd">Pokemon Fire XY (July 3, 2020) (Pt-Br) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/03/fire-yellow.html">Pokemon Fire Yellow</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/Bpvp96" class="gd">Pokemon Fiya Red (v2.6) (JP) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8Y3A5TWJaVXlrN1U/view" class="gd">Pokemon Flame Fakemon (Completed) (ITA) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/7rQJLM" class="gd">Pokemon Flame of Rage (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/2z59zcA" class="gd">Pokemon Flame of Rebirth (Demo) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8V3hmT25iTldIY3c/view" class="gd">Pokemon Flame Red (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/xK4yBf" class="gd">Pokemon Flaming FireRed (v1.5) {Discontinued} (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/3FU8oO" class="gd">Pokemon Flaming Grace (v1.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/05/flare.html">Pokemon Flare</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/flare-red.html">Pokemon Flare Red Version</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8ekw0ejMtbTN3UDg/view" class="gd">Pokemon Fllare Red (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/p6yZM3" class="gd">Pokemon Fllare Red 2: The Mist (Beta 2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/04/pokemon-flora-sky.html">Pokemon Flora Sky (Main + Complement Dex)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qKDYh9" class="gd">Pokemon Flora Sky Rebirth (v12.18 English Translation) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2WqvAMC" class="gd">Pokemon Flora Sky Rebirth (Build v1.0 April 23, 2019) (Pt) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/02/fluorite-version.html">Pokemon Fluorite</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/04/fools-gold.html">Pokemon Fools Gold</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/04/fr-advanced-challenge.html">Pokemon FR Advanced Challenge</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2017/02/francium.html">Pokemon Francium</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ZBx1DX" class="gd">Pokemon Fresh Silver (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/6tnAe8" class="gd">Pokemon Frigo Returns (v0.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/02/frontier-adventure.html">Pokemon Frontier Adventure</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/iysyyw" class="gd">Pokemon Frosty (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/fuligin.html">Pokemon Fuligin</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/fWoZJe" class="gd">Pokemon Furious Flames (Beta 2.72) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/07/fused-dimensions.html">Pokemon Fused Dimensions</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/LCHjJx" class="gd">Pokemon Fused Emerald (Alpha 3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1A4NXhrYfaJDVBzktb4KDxwISAcp3Q4pf/view" class="gd">Pokemon Fusion 3 (English) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.mediafire.com/file/3o9jr7dd72ssb16/fusion-3.zip/file" class="series">Pokemon Fusion 3 (S) (MF)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/06/fusion-origins.html">Pokemon Fusion Origins</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/gaia.html" class="popular">Pokemon Gaia</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/FUm7NT" class="gd">Pokemon Gaia Snagemizer (v3.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8b2xBOS1WcWFTT2M/view" class="gd">Pokemon Galacta (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/THVtnc" class="gd">Pokemon Galacta Advanced Mega Version (Completed) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/cq5Ou8" class="gd">Pokemon Galaxy Elements (Alpha 0.5) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/08/gardies-adventure.html">Pokemon Gardie&#x27;s Adventure</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/tNSFrO" class="gd">Pokemon Garuda (Indo) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/rJSWzk" class="gd">Pokemon Gary Edition (Beta 1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/garys-mod.html">Pokemon Gary&#x27;s Mod</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/4hQS55" class="gd">Pokemon Gastly&#x27;s Origins (Beta 3.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/08/gen1-crystal.html">Pokemon Generation 1 Remake in Crystal</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/download-patched-pokemon-genesis-rom.html">Pokemon Genesis</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/w4NbS2" class="gd">Pokemon Ghetto (v1.1) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/s8nfES" class="gd">Pokemon Giovanni&#x27;s Revenge (Beta) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/giratina-strikes-back.html">Pokemon Giratina Strikes Back</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2021/03/giratinas-legend.html">Pokemon Giratina&#x27;s Legend</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/mzZkhS" class="gd">Pokemon Glacier (Pre-Beta 0.5) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2014/10/version-beta-6-patched-rom.html" class="popular">Pokemon Glazed</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/hPdE4Y" class="gd">Pokemon Glazed Reborn (v3.9 Mega) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/06/god-of-arena.html">Pokemon God of Arena</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2YPovnh" class="gd">Pokemon Gold 2.0 (16th August 2020 release) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/02/gold-97.html">Pokemon Gold 97</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/11/pokemon-gold-and-silver-97-reforged.html">Pokemon Gold 97: Reforged</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2uGcqXq" class="gd">Pokemon Gold HardType (v2.0) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://bit.ly/3hF4oT3" class="gd">Pokemon Gold Kaizo (26th Jan 2021) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2019/04/gold-sinnoh.html">Pokemon Gold Sinnoh</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/aXiUh2" class="gd">Pokemon Gold Spaceworld 1997 Demo Debug (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/http://bit.ly/2Xcqlgx" class="gd">Pokemon Gold Spaceworld Restoration (v2.1) (GBC) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/09/gold-sunset-horizons.html">Pokemon Gold Sunset Horizons</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/03/gold-unova.html">Pokemon Gold Unova</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/i6eT3b" class="gd">Pokemon Gold Version Emu Edition (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/UvSKqA" class="gd">Pokemon Grand Theft Pokemon (v1.2) (ITA) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2020/01/grape.html">Pokemon Grape</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/grass-jewel.html">Pokemon Grass Jewel</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/grass-jewel-2.html">Pokemon Grass Jewel 2</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/hegd5p" class="gd">Pokemon Green {by Montblanc} (Patch 2.3) (English) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/nW7AZk" class="gd">Pokemon Green {by ShaneM} (Rev D) (English) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/1htJGz" class="gd">Pokemon Greninja-Z (Final Version) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2018/04/gs-chronicles.html">Pokemon GS Chronicles</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/qu6aN0" class="gd">Pokemon Hard Fire (v2.2) (Fr) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/0B8l9OkpW77A8SzJWNi1GQlVJb28/view" class="gd">Pokemon Harvestcraft (v2.0) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/EOW0t8" class="gd">Pokemon Heaven (Beta 4) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/07/heiwa.html">Pokemon Heiwa</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/91wuL3" class="gd">Pokemon Hell Red (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/ehM7i4" class="gd">Pokemon Hetamon Awesome Version (v3) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://drive.google.com/file/d/1mNQtCKKyT4gps3MwaXTVbq-1xhNmVgDn/view" class="gd">Pokemon Hisui Red (v1.2) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/us9zz6" class="series gd">Pokemon Hoenn Adventures (December 19, 2018) (S) (GD)</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/p/holiday-hacks.html">Pokemon Holiday Hacks Cursed Version, The Wooper Who Saved Christmas, Valen Edition, Summer Splash &amp;</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://www.gbahacks.com/2016/08/hollow-mysteries.html">Pokemon Hollow Mysteries</a></li>
+        <li><a href="https://web.archive.org/web/20220226053614/https://goo.gl/dmNqrE" class="gd">Pokemon HotPink Version (GD)</a></li>
+        </ul>
+      </section>
+        </div>
+      </main>
+
+      <aside class="side-column">
+        <section class="card side-box">
+          <h2>About Me</h2>
+          <p>Hi, I'm the curator of GBAhacks. This site collects pre-patched and tested Pokemon ROM hacks for the Game Boy Advance, from completed adventures to the latest beta releases.</p>
+        </section>
+        <section class="card side-box">
+          <h2>Links</h2>
+          <div class="side-links">
+        <a href="#">Pokemon Rom Hacks List</a>
+        <a href="#">Complete Pokemon ROM Hacks</a>
+        <a href="#">Improvement Pokemon ROM Hacks</a>
+        <a href="#">Fakemon ROM Hacks</a>
+        <a href="#">Pokemon PC Fan Games</a>
+        <a href="#">Top Pokemon ROM Hacks</a>
+        <a href="#">GB/GBC Pokemon ROM Hacks</a>
+        <a href="#">Changelog</a>
+          </div>
+        </section>
+        <section class="card side-box">
+          <h2>Previous Posts</h2>
+          <div class="side-links">
+            <a href="#">PokeLand 0 - Episode 1: Rise of Darkness</a>
+            <a href="#">Pokemon Dreams</a>
+            <a href="#">Pokemon R.O.W.E</a>
+            <a href="#">Pokemon Stranded</a>
+            <a href="#">Pokemon 2050</a>
+          </div>
+        </section>
+        <section class="card side-box">
+          <h2>Archives</h2>
+          <div class="side-links">
+            <a href="#">April 2022 (1)</a>
+            <a href="#">September 2021 (1)</a>
+            <a href="#">February 2021 (1)</a>
+            <a href="#">December 2020 (1)</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
